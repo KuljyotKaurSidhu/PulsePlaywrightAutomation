@@ -3,9 +3,11 @@ import { BasePage } from "./BasePage";
 
 export class LoginPage extends BasePage{
 
-   Username=this.page.getByRole('textbox',{name: 'email'});
+    readonly Username=this.page.locator("//input[@name='email']");
 
-   Password =this.page.getByLabel('Password');
+   readonly Password =this.page.getByRole('textbox',{name:'password'});
+   login= this.page.getByRole('button',{name:'Login'});
+
 
 
 
@@ -18,12 +20,21 @@ export class LoginPage extends BasePage{
    
    async EnterCredientials(email: string, Password: string){
 
-    await this.Username.fill(email)
-    await this.Password.fill(Password)
+    await this.Username.fill(email) ;
+    await this.page.waitForTimeout(4000);
+    await this.Password.fill(Password);
+    await this.page.waitForTimeout(4000);
+
+    
+
+  
 
     }
      
-   
+   async Clicklogin(){
+    await this.login.click();
+ await this.page.waitForTimeout(5000);
+   }
 
 
 
