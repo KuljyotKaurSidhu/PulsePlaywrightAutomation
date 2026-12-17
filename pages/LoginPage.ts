@@ -33,7 +33,7 @@ export class LoginPage extends BasePage{
      
    async Clicklogin(){
     await this.login.click();
- await this.page.waitForTimeout(5000);
+ await this.page.waitForTimeout(4000);
    }
 
 
